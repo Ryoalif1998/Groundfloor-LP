@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unsiloed AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'General Sans', 'Inter', sans-serif;
+      background: #fff;
+      color: #191919;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+    /* ── ANNOUNCEMENT BAR ── */
+    .announcement-bar {
+      display: block;
+      width: 100%;
+      background: #FA82B9;
+      transition: background 0.2s;
+    }
+    .announcement-bar:hover { background: #F86FAE; }
+    .announcement-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 4px 40px;
+      text-align: center;
+    }
+    .ann-tag {
+      font-family: 'ABC Favorit Mono', ui-monospace, monospace;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: #fff;
+    }
+    .ann-text {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+    .ann-arrow { color: #fff; font-size: 12px; }
+    @media (max-width: 639px) { .ann-tag { display: none; } }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      background: #fff;
+      background-image: linear-gradient(to right, rgba(0,0,0,0.25) 60%, transparent 60%);
+      background-size: 12px 1px;
+      background-repeat: repeat-x;
+      background-position: left bottom;
+    }
+    .navbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      padding: 0 40px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-logo img {
+      height: 24px;
+      width: auto;
+      filter: invert(1);
+    }
+    .nav-logo-text {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: #191919;
+      font-family: 'General Sans', sans-serif;
+    }
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .nav-link {
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: rgba(25,25,25,0.7);
+      transition: color 0.2s;
+      background: none;
+    }
+    .nav-link:hover { color: #191919; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-login {
+      font-size: 15px;
+      font-weight: 500;
+      color: rgba(25,25,25,0.64);
+      transition: color 0.2s;
+      font-family: 'General Sans', sans-serif;
+    }
+    .nav-login:hover { color: #191919; }
+    .btn-demo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 8px 14px;
+      border-radius: 2px;
+      border: 1px solid #191919;
+      background: #191919;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      transition: background 0.2s;
+      font-family: 'General Sans', sans-serif;
+    }
+    .btn-demo:hover { background: #2a2a2a; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      width: 28px;
+      height: 28px;
+      align-items: center;
+      justify-content: center;
+    }
+    .hamburger span {
+      display: block;
+      height: 2px;
+      width: 20px;
+      background: #191919;
+    }
+    @media (max-width: 767px) {
+      .nav-center, .nav-right { display: none; }
+      .hamburger { display: flex; }
+      .navbar-inner { padding: 0 24px; }
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #fff;
+      z-index: 100;
+      padding: 24px;
+      flex-direction: column;
+      gap: 0;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .mobile-close {
+      font-size: 24px;
+      line-height: 1;
+      color: #191919;
+    }
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .mobile-nav-links a, .mobile-nav-links button {
+      font-size: 18px;
+      font-weight: 500;
+      color: #191919;
+      text-align: left;
+    }
+    .mobile-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      background: #fff;
+    }
+    .hero-container {
+      position: relative;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    @media (min-width: 1024px) {
+      .hero-container {
+        padding: 0;
+        height: 700px;
+      }
+    }
+    .hero-border-left, .hero-border-right {
+      display: none;
+    }
+    @media (min-width: 1024px) {
+      .hero-border-left {
+        display: block;
+        position: absolute;
+        top: 0; bottom: 0; left: 0;
+        border-left: 1px dashed #E2E2E2;
+        z-index: 20;
+        pointer-events: none;
+      }
+      .hero-border-right {
+        display: block;
+        position: absolute;
+        top: 0; bottom: 0; right: 0;
+        border-left: 1px dashed #E2E2E2;
+        z-index: 20;
+        pointer-events: none;
+      }
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: stretch;
+      min-height: 520px;
+    }
+    @media (min-width: 1024px) {
+      .hero-grid {
+        height: 100%;
+        grid-template-columns: 50px 509px 59px 682px;
+        grid-template-rows: 1fr;
+        min-height: auto;
+      }
+    }
+    .hero-spacer { display: none; }
+    @media (min-width: 1024px) { .hero-spacer { display: block; } }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      padding: 40px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 40px;
+    }
+    @media (min-width: 1024px) {
+      .hero-content { padding: 0; gap: 40px; }
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: ui-monospace, monospace;
+      text-transform: uppercase;
+      font-size: 13.5px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #191919;
+    }
+    .yc-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      background: #F26522;
+      color: #fff;
+      font-weight: 600;
+      font-size: 10px;
+      line-height: 1;
+    }
+    .yc-text { color: #F26522; }
+    .hero-titles { display: flex; flex-direction: column; gap: 20px; }
+    .hero-h1 {
+      font-size: 52px;
+      line-height: 0.96;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #191919;
+      text-wrap: balance;
+    }
+    @media (max-width: 1023px) { .hero-h1 { font-size: 46px; line-height: 1; } }
+    @media (max-width: 767px) { .hero-h1 { font-size: 40px; line-height: 1; } }
+    @media (max-width: 479px) { .hero-h1 { font-size: 30px; line-height: 1.02; } }
+    .hero-h1 br.desktop { display: none; }
+    @media (min-width: 1024px) { .hero-h1 br.desktop { display: inline; } }
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.5;
+      color: rgba(0,0,0,0.65);
+      max-width: 509px;
+      font-family: 'General Sans', sans-serif;
+    }
+    @media (max-width: 767px) { .hero-sub { font-size: 15px; } }
+    @media (max-width: 479px) { .hero-sub { font-size: 14px; } }
+    .hero-btns { display: flex; align-items: center; gap: 12px; }
+    .btn-hero-primary {
+      background: #191919;
+      border: 1px solid #191919;
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 2px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      transition: background 0.2s;
+    }
+    .btn-hero-primary:hover { background: #2a2a2a; }
+    .btn-hero-secondary {
+      background: transparent;
+      border: 1px solid #000;
+      color: #000;
+      padding: 8px 10px;
+      border-radius: 2px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      transition: background 0.2s;
+    }
+    .btn-hero-secondary:hover { background: rgba(0,0,0,0.03); }
+    @media (max-width: 639px) {
+      .btn-hero-primary, .btn-hero-secondary { font-size: 12px; padding: 6px 8px; }
+      .hero-btns { gap: 8px; }
+    }
+
+    /* Hero SVG / document visual */
+    .hero-visual {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1/1;
+    }
+    @media (min-width: 640px) { .hero-visual { aspect-ratio: 4/3; } }
+    @media (min-width: 768px) { .hero-visual { aspect-ratio: 5/4; } }
+    @media (min-width: 1024px) { .hero-visual { aspect-ratio: auto; } }
+
+    .hero-doc-scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Animated document stack */
+    .doc-stack {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .doc-page {
+      position: absolute;
+      background: #fff;
+      border: 1px solid #E0E0E0;
+      border-radius: 2px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      overflow: hidden;
+      animation: docFadeIn 0.3s ease-out forwards;
+      opacity: 0;
+    }
+    @keyframes docFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .doc-page:nth-child(1) { animation-delay: 0.1s; top: 5%; left: 10%; width: 85%; height: 88%; }
+    .doc-page:nth-child(2) { animation-delay: 0.25s; top: 3%; left: 12%; width: 80%; height: 84%; box-shadow: 0 2px 12px rgba(0,0,0,0.05); transform: rotate(-1deg); z-index: -1; }
+    .doc-page:nth-child(3) { animation-delay: 0.4s; top: 2%; left: 14%; width: 76%; height: 80%; box-shadow: 0 2px 8px rgba(0,0,0,0.04); transform: rotate(-2.5deg); z-index: -2; }
+
+    .doc-header {
+      background: #191919;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .doc-header-text { color: #fff; font-size: 7px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; font-family: ui-monospace, monospace; }
+    .doc-body { padding: 10px 12px; }
+    .doc-title { font-size: 9px; font-weight: 700; color: #191919; margin-bottom: 4px; }
+    .doc-subtitle { font-size: 6px; color: rgba(0,0,0,0.5); margin-bottom: 8px; }
+    .doc-section-label { font-size: 6px; font-weight: 600; color: #191919; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .doc-text-lines { display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px; }
+    .doc-line { height: 3px; background: rgba(0,0,0,0.12); border-radius: 1px; }
+    .doc-line.short { width: 60%; }
+    .doc-line.medium { width: 80%; }
+    .doc-line.full { width: 100%; }
+
+    /* Chart inside doc */
+    .doc-chart { margin: 8px 0; }
+    .doc-chart-label { font-size: 5px; color: rgba(0,0,0,0.5); margin-bottom: 4px; }
+    .doc-bars { display: flex; align-items: flex-end; gap: 3px; height: 40px; }
+    .doc-bar-group { display: flex; gap: 1px; align-items: flex-end; }
+    .doc-bar { width: 5px; border-radius: 1px 1px 0 0; }
+    .bar-2020 { background: rgba(25,25,25,0.25); }
+    .bar-2024 { background: #191919; }
+
+    .doc-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .doc-table th { font-size: 5px; color: rgba(0,0,0,0.5); text-align: left; padding: 2px 3px; border-bottom: 1px solid rgba(0,0,0,0.1); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .doc-table td { font-size: 5px; color: #191919; padding: 2px 3px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+
+    /* Scanning animation overlay */
+    .scan-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .scan-line {
+      position: absolute;
+      left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, rgba(250,130,185,0.6), transparent);
+      animation: scanDown 3s linear infinite;
+    }
+    @keyframes scanDown {
+      0% { top: 0; opacity: 0; }
+      5% { opacity: 1; }
+      95% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+
+    /* Detection boxes */
+    .detect-box {
+      position: absolute;
+      border: 1px solid rgba(250,130,185,0.7);
+      border-radius: 1px;
+      animation: detectAppear 0.3s ease-out forwards;
+      opacity: 0;
+    }
+    .detect-box::before {
+      content: attr(data-label);
+      position: absolute;
+      top: -14px;
+      left: 0;
+      font-size: 7px;
+      font-family: ui-monospace, monospace;
+      color: #FA82B9;
+      white-space: nowrap;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    @keyframes detectAppear {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .detect-box:nth-child(1) { animation-delay: 1.5s; top: 20%; left: 10%; width: 78%; height: 12%; }
+    .detect-box:nth-child(2) { animation-delay: 2s; top: 38%; left: 10%; width: 78%; height: 22%; }
+    .detect-box:nth-child(3) { animation-delay: 2.4s; top: 64%; left: 10%; width: 78%; height: 18%; }
+
+    /* Processing status */
+    .processing-badge {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: #191919;
+      color: #fff;
+      font-size: 8px;
+      font-family: ui-monospace, monospace;
+      padding: 5px 8px;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      z-index: 20;
+      animation: badgeFade 0.5s ease-out 1s forwards;
+      opacity: 0;
+    }
+    .processing-dot {
+      width: 5px;
+      height: 5px;
+      background: #FA82B9;
+      border-radius: 50%;
+      animation: pulse 1s ease-in-out infinite;
+    }
+    @keyframes badgeFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    /* Key detection chips */
+    .key-chip {
+      position: absolute;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(250,130,185,0.5);
+      border-radius: 2px;
+      font-size: 7px;
+      font-family: ui-monospace, monospace;
+      padding: 3px 6px;
+      color: #FA82B9;
+      font-weight: 600;
+      z-index: 15;
+      animation: chipPop 0.2s ease-out forwards;
+      opacity: 0;
+    }
+    @keyframes chipPop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    .key-chip:nth-child(1) { animation-delay: 2.2s; top: 17%; left: 11%; }
+    .key-chip:nth-child(2) { animation-delay: 2.7s; top: 35%; left: 11%; }
+    .key-chip:nth-child(3) { animation-delay: 3.0s; top: 61%; left: 11%; }
+    .key-chip:nth-child(4) { animation-delay: 3.2s; top: 61%; left: 30%; }
+
+    /* ── LOGO MARQUEE ── */
+    .logo-marquee-section {
+      padding: 32px 0;
+      background: #fff;
+      border-top: 1px dashed #E2E2E2;
+      overflow: hidden;
+    }
+    .marquee-label {
+      text-align: center;
+      font-size: 13px;
+      color: rgba(25,25,25,0.5);
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+      font-family: 'General Sans', sans-serif;
+    }
+    .marquee-track { overflow: hidden; }
+    .marquee-row {
+      display: flex;
+      gap: 48px;
+      animation: marquee 20s linear infinite;
+      width: max-content;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .marquee-item img {
+      height: 22px;
+      width: auto;
+      object-fit: contain;
+      filter: grayscale(1);
+      opacity: 0.55;
+    }
+    .marquee-item-text {
+      font-size: 12px;
+      color: rgba(0,0,0,0.4);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ── SECTION SHARED ── */
+    .section { padding: 80px 24px; }
+    @media (min-width: 1024px) { .section { padding: 100px 40px; } }
+    .section-inner { max-width: 1300px; margin: 0 auto; }
+    .section-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(25,25,25,0.5);
+      margin-bottom: 16px;
+    }
+    .section-h2 {
+      font-size: 42px;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      color: #191919;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 767px) { .section-h2 { font-size: 30px; } }
+
+    /* ── PROBLEM SECTION ── */
+    .problem-section { background: #fff; border-top: 1px dashed #E2E2E2; }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      margin-top: 48px;
+    }
+    @media (min-width: 1024px) { .problem-grid { grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; } }
+
+    .problem-left { }
+    .problem-desc {
+      font-size: 16px;
+      line-height: 1.65;
+      color: rgba(0,0,0,0.65);
+      max-width: 520px;
+      margin-bottom: 24px;
+      font-family: 'General Sans', sans-serif;
+    }
+    .problem-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: #191919;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .problem-link:hover { text-decoration: underline; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border: 1px solid #E2E2E2;
+    }
+    .stat-item {
+      padding: 24px;
+      border-bottom: 1px solid #E2E2E2;
+    }
+    .stat-item:last-child { border-bottom: none; }
+    .stat-num-line {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .stat-index {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      color: rgba(25,25,25,0.4);
+    }
+    .stat-number {
+      font-size: 40px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: #191919;
+      line-height: 1;
+    }
+    @media (max-width: 767px) { .stat-number { font-size: 32px; } }
+    .stat-desc { font-size: 14px; color: rgba(0,0,0,0.6); line-height: 1.5; font-family: 'General Sans', sans-serif; }
+
+    /* Document illustration for problem section */
+    .problem-illustration {
+      position: relative;
+      background: #FAFAFA;
+      border: 1px solid #E2E2E2;
+      border-radius: 2px;
+      padding: 20px;
+      height: 320px;
+      overflow: hidden;
+    }
+    .illus-doc-lines { display: flex; flex-direction: column; gap: 5px; }
+    .illus-line { height: 4px; background: rgba(0,0,0,0.08); border-radius: 1px; }
+    .illus-line.w100 { width: 100%; }
+    .illus-line.w80 { width: 80%; }
+    .illus-line.w60 { width: 60%; }
+    .illus-line.w90 { width: 90%; }
+    .illus-chart-container { margin: 16px 0; display: flex; align-items: flex-end; gap: 8px; height: 80px; }
+    .illus-bar { background: rgba(0,0,0,0.15); border-radius: 2px 2px 0 0; flex: 1; }
+    .illus-bar.accent { background: #191919; }
+    .illus-sig {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      width: 80px;
+      height: 30px;
+      opacity: 0.3;
+    }
+
+    /* ── CAPABILITIES ── */
+    .capabilities-section { background: #FAFAFA; border-top: 1px dashed #E2E2E2; }
+    .capabilities-subtitle {
+      font-size: 16px;
+      color: rgba(0,0,0,0.55);
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 56px;
+      font-family: 'General Sans', sans-serif;
+    }
+    .caps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: #E2E2E2;
+      border: 1px solid #E2E2E2;
+    }
+    @media (min-width: 768px) { .caps-grid { grid-template-columns: repeat(3, 1fr); } }
+    .cap-card {
+      background: #fff;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .cap-visual {
+      height: 180px;
+      background: #FAFAFA;
+      border: 1px solid #E2E2E2;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .cap-card-title {
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #191919;
+    }
+    .cap-card-desc {
+      font-size: 14px;
+      color: rgba(0,0,0,0.6);
+      line-height: 1.6;
+      font-family: 'General Sans', sans-serif;
+    }
+
+    /* Parse visual */
+    .parse-visual-inner {
+      width: 100%;
+      height: 100%;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .parse-filename {
+      font-size: 8px;
+      font-family: ui-monospace, monospace;
+      color: rgba(0,0,0,0.5);
+      margin-bottom: 4px;
+    }
+    .parse-bars { display: flex; flex-direction: column; gap: 3px; }
+    .parse-bar { height: 3px; border-radius: 1px; background: rgba(0,0,0,0.1); }
+    .parse-bar.highlight { background: #191919; width: 70%; }
+    .parse-bar.w50 { width: 50%; }
+    .parse-bar.w80 { width: 80%; }
+    .parse-bar.w65 { width: 65%; }
+    .parse-bar.w45 { width: 45%; }
+    .parse-scanning {
+      font-size: 7px;
+      font-family: ui-monospace, monospace;
+      color: rgba(0,0,0,0.4);
+      margin-top: 8px;
+    }
+    .parse-detected {
+      font-size: 7px;
+      font-family: ui-monospace, monospace;
+      color: #191919;
+      margin-top: 2px;
+    }
+    .parse-scan-bar {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #FA82B9, transparent);
+      animation: scanAcross 2s ease-in-out infinite;
+    }
+    @keyframes scanAcross { 0% { width: 0; } 50% { width: 100%; } 100% { width: 0; } }
+
+    /* Extract visual */
+    .extract-visual-inner {
+      width: 100%;
+      height: 100%;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .extract-panel {
+      background: #fff;
+      border: 1px solid #E2E2E2;
+      border-radius: 2px;
+      padding: 8px;
+    }
+    .extract-panel-label {
+      font-size: 6px;
+      font-family: ui-monospace, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(0,0,0,0.4);
+      margin-bottom: 6px;
+    }
+    .extract-raw-line { display: flex; justify-content: space-between; margin-bottom: 3px; }
+    .extract-key { font-size: 6px; color: rgba(0,0,0,0.5); font-family: ui-monospace, monospace; }
+    .extract-val { font-size: 6px; color: #191919; font-family: ui-monospace, monospace; }
+    .extract-json-line { font-size: 6px; font-family: ui-monospace, monospace; color: #191919; margin-bottom: 2px; }
+    .extract-json-key { color: rgba(0,0,0,0.5); }
+    .extract-json-str { color: #2a7a3b; }
+    .extract-json-num { color: #1a5aab; }
+    .extract-arrow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 12px;
+      color: #FA82B9;
+      font-weight: 700;
+    }
+
+    /* Split visual */
+    .split-visual-inner {
+      width: 100%;
+      height: 100%;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .split-source-file {
+      background: #fff;
+      border: 1px solid #E2E2E2;
+      padding: 6px 8px;
+      border-radius: 2px;
+      font-size: 7px;
+      font-family: ui-monospace, monospace;
+      color: rgba(0,0,0,0.6);
+      display: flex;
+      justify-content: space-between;
+    }
+    .split-pages { display: flex; gap: 3px; }
+    .split-page-chip {
+      font-size: 5px;
+      padding: 2px 4px;
+      border-radius: 1px;
+      font-family: ui-monospace, monospace;
+      font-weight: 600;
+    }
+    .chip-invoice { background: rgba(25,130,90,0.1); color: #1a8a5a; }
+    .chip-contract { background: rgba(25,90,180,0.1); color: #1a5ab4; }
+    .chip-receipt { background: rgba(200,100,25,0.1); color: #c86419; }
+    .split-output-groups { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+    .split-group {
+      background: #fff;
+      border: 1px solid #E2E2E2;
+      padding: 5px 8px;
+      border-radius: 2px;
+    }
+    .split-group-label {
+      font-size: 6px;
+      font-family: ui-monospace, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(0,0,0,0.4);
+      margin-bottom: 3px;
+    }
+    .split-group-files { display: flex; flex-direction: column; gap: 2px; }
+    .split-file { font-size: 6px; font-family: ui-monospace, monospace; color: #191919; }
+
+    /* ── BENCHMARK ── */
+    .benchmark-section { background: #fff; border-top: 1px dashed #E2E2E2; }
+    .benchmark-subtitle {
+      font-size: 16px;
+      color: rgba(0,0,0,0.55);
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      font-family: 'General Sans', sans-serif;
+    }
+    .benchmark-chart-wrap {
+      border: 1px solid #E2E2E2;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .benchmark-chart-header {
+      background: #FAFAFA;
+      border-bottom: 1px solid #E2E2E2;
+      padding: 16px 24px;
+      font-size: 12px;
+      font-family: ui-monospace, monospace;
+      color: rgba(0,0,0,0.5);
+    }
+    .benchmark-bars-container { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .bench-row { display: flex; align-items: center; gap: 12px; }
+    .bench-label {
+      font-size: 12px;
+      color: rgba(0,0,0,0.7);
+      width: 200px;
+      flex-shrink: 0;
+      font-family: 'General Sans', sans-serif;
+    }
+    .bench-bar-track {
+      flex: 1;
+      height: 16px;
+      background: #F0F0F0;
+      border-radius: 1px;
+      overflow: hidden;
+    }
+    .bench-bar-fill {
+      height: 100%;
+      border-radius: 1px;
+      background: rgba(0,0,0,0.15);
+      transition: width 1s ease-out;
+    }
+    .bench-bar-fill.top { background: #191919; }
+    .bench-score {
+      font-size: 12px;
+      font-weight: 600;
+      color: #191919;
+      width: 36px;
+      text-align: right;
+      font-family: ui-monospace, monospace;
+    }
+    .benchmark-link {
+      margin-top: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #191919;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .benchmark-link:hover { text-decoration: underline; }
+    .benchmark-disclaimer {
+      font-size: 11px;
+      color: rgba(0,0,0,0.4);
+      margin-top: 12px;
+      font-family: 'General Sans', sans-serif;
+    }
+
+    /* ── ARCHITECTURE ── */
+    .arch-section { background: #FAFAFA; border-top: 1px dashed #E2E2E2; }
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: #E2E2E2;
+      border: 1px solid #E2E2E2;
+      margin-top: 48px;
+    }
+    @media (min-width: 768px) { .arch-grid { grid-template-columns: repeat(3, 1fr); } }
+    .arch-card {
+      background: #fff;
+      padding: 32px;
+    }
+    .arch-num {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: rgba(0,0,0,0.3);
+      margin-bottom: 16px;
+    }
+    .arch-card-title {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #191919;
+      margin-bottom: 12px;
+    }
+    .arch-card-desc {
+      font-size: 14px;
+      color: rgba(0,0,0,0.6);
+      line-height: 1.65;
+      font-family: 'General Sans', sans-serif;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-section { background: #fff; border-top: 1px dashed #E2E2E2; }
+    .how-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border: 1px solid #E2E2E2;
+      margin-top: 40px;
+      margin-bottom: 40px;
+    }
+    @media (min-width: 768px) { .how-steps { grid-template-columns: repeat(3, 1fr); } }
+    .how-step {
+      padding: 28px;
+      border-bottom: 1px solid #E2E2E2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (min-width: 768px) {
+      .how-step { border-bottom: none; border-right: 1px solid #E2E2E2; }
+      .how-step:last-child { border-right: none; }
+    }
+    .how-step-num {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      color: rgba(0,0,0,0.35);
+    }
+    .how-step-title {
+      font-size: 17px;
+      font-weight: 500;
+      color: #191919;
+      letter-spacing: -0.02em;
+    }
+    .how-step-desc {
+      font-size: 14px;
+      color: rgba(0,0,0,0.6);
+      line-height: 1.5;
+      font-family: 'General Sans', sans-serif;
+    }
+    /* Integrations row */
+    .integrations-strip {
+      background: #FAFAFA;
+      border: 1px solid #E2E2E2;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .integrations-label { font-size: 12px; color: rgba(0,0,0,0.4); font-family: ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+    .integration-chip {
+      font-size: 11px;
+      font-family: ui-monospace, monospace;
+      background: #fff;
+      border: 1px solid #E2E2E2;
+      padding: 4px 8px;
+      border-radius: 2px;
+      color: rgba(0,0,0,0.6);
+    }
+
+    /* VLM Architecture diagram */
+    .vlm-diagram {
+      border: 1px solid #E2E2E2;
+      border-radius: 2px;
+      background: #FAFAFA;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .vlm-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+      margin-bottom: 0;
+    }
+    .vlm-slab {
+      background: #fff;
+      border: 1px solid #E2E2E2;
+      border-radius: 2px;
+      padding: 12px 20px;
+      font-size: 11px;
+      font-family: ui-monospace, monospace;
+      text-align: center;
+      min-width: 100px;
+      position: relative;
+    }
+    .vlm-slab.active {
+      background: #191919;
+      border-color: #191919;
+      color: #fff;
+    }
+    .vlm-slab.pink-accent {
+      border-color: #FA82B9;
+    }
+    .vlm-slab-label {
+      font-size: 9px;
+      color: rgba(0,0,0,0.4);
+      margin-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .vlm-slab-title { font-size: 12px; font-weight: 600; color: #191919; }
+    .vlm-slab.active .vlm-slab-title { color: #fff; }
+    .vlm-arrow { color: rgba(0,0,0,0.25); font-size: 16px; }
+    .vlm-connector-line {
+      width: 1px;
+      height: 20px;
+      background: #E2E2E2;
+      margin: 0 auto;
+    }
+    .vlm-output-box {
+      background: #191919;
+      border-radius: 2px;
+      padding: 16px;
+      width: 100%;
+      margin-top: 0;
+    }
+    .vlm-output-label {
+      font-size: 9px;
+      font-family: ui-monospace, monospace;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .vlm-code {
+      font-size: 10px;
+      font-family: ui-monospace, monospace;
+      color: #fff;
+      line-height: 1.6;
+      white-space: pre;
+      opacity: 0.8;
+    }
+    .output-tabs {
+      display: flex;
+      gap: 0;
+      border: 1px solid #E2E2E2;
+      border-radius: 2px;
+      overflow: hidden;
+      width: fit-content;
+      margin-top: 16px;
+    }
+    .output-tab {
+      padding: 6px 14px;
+      font-size: 12px;
+      font-family: ui-monospace, monospace;
+      background: #fff;
+      border-right: 1px solid #E2E2E2;
+      color: rgba(0,0,0,0.5);
+      cursor: pointer;
+    }
+    .output-tab:last-child { border-right: none; }
+    .output-tab.active { background: #191919; color: #fff; }
+
+    /* ── FAQ ── */
+    .faq-section { background: #FAFAFA; border-top: 1px dashed #E2E2E2; }
+    .faq-list { margin-top: 40px; border: 1px solid #E2E2E2; }
+    .faq-item { border-bottom: 1px solid #E2E2E2; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 20px 24px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #191919;
+      letter-spacing: -0.01em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: 'General Sans', sans-serif;
+    }
+    .faq-question:hover { background: rgba(0,0,0,0.02); }
+    .faq-chevron { font-size: 16px; color: rgba(0,0,0,0.4); transition: transform 0.3s; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-answer {
+      display: none;
+      padding: 0 24px 20px;
+      font-size: 14px;
+      color: rgba(0,0,0,0.6);
+      line-height: 1.65;
+      font-family: 'General Sans', sans-serif;
+    }
+    .faq-item.open .faq-answer { display: block; }
+
+    /* ── CTA / DEMO FORM ── */
+    .cta-section { background: #fff; border-top: 1px dashed #E2E2E2; }
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    @media (min-width: 1024px) { .cta-grid { grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; } }
+    .cta-left { }
+    .cta-h2 {
+      font-size: 38px;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      color: #191919;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 767px) { .cta-h2 { font-size: 28px; } }
+    .testimonial-box {
+      border: 1px solid #E2E2E2;
+      border-radius: 2px;
+      padding: 24px;
+      background: #FAFAFA;
+    }
+    .testimonial-quote {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #191919;
+      margin-bottom: 16px;
+      font-family: 'General Sans', sans-serif;
+    }
+    .testimonial-author {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(0,0,0,0.5);
+      font-family: 'General Sans', sans-serif;
+    }
+    .testimonial-company {
+      font-size: 12px;
+      color: rgba(0,0,0,0.4);
+      font-family: 'General Sans', sans-serif;
+    }
+    .testimonial-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .testimonial-nav-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid #E2E2E2;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: rgba(0,0,0,0.5);
+      cursor: pointer;
+    }
+    .testimonial-nav-btn:hover { background: #F5F5F5; }
+    .testimonial-counter { font-size: 12px; color: rgba(0,0,0,0.4); font-family: ui-monospace, monospace; }
+
+    /* Form */
+    .demo-form { display: flex; flex-direction: column; gap: 0; }
+    .form-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid #E2E2E2;
+    }
+    .form-step:last-of-type { border-bottom: none; }
+    .form-step-num {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: rgba(0,0,0,0.4);
+      width: 16px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .form-step-body { flex: 1; }
+    .form-step-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #191919;
+      margin-bottom: 8px;
+      font-family: 'General Sans', sans-serif;
+    }
+    .form-input {
+      width: 100%;
+      border: 1px solid #E2E2E2;
+      border-radius: 2px;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: #191919;
+      background: #fff;
+      outline: none;
+      font-family: 'General Sans', sans-serif;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus { border-color: #191919; }
+    .form-input::placeholder { color: rgba(0,0,0,0.35); }
+    .form-select {
+      width: 100%;
+      border: 1px solid #E2E2E2;
+      border-radius: 2px;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: #191919;
+      background: #fff;
+      outline: none;
+      font-family: 'General Sans', sans-serif;
+      appearance: none;
+      cursor: pointer;
+    }
+    .form-select:focus { border-color: #191919; }
+    .file-upload {
+      border: 1px dashed #C8C8C8;
+      border-radius: 2px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .file-upload:hover { border-color: #191919; background: #FAFAFA; }
+    .file-upload-text { font-size: 13px; color: rgba(0,0,0,0.5); font-family: 'General Sans', sans-serif; }
+    .file-upload-sub { font-size: 11px; color: rgba(0,0,0,0.35); margin-top: 4px; }
+    .btn-book {
+      margin-top: 20px;
+      background: #191919;
+      color: #fff;
+      border: 1px solid #191919;
+      padding: 12px 20px;
+      border-radius: 2px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: background 0.2s;
+      font-family: 'General Sans', sans-serif;
+      align-self: flex-start;
+    }
+    .btn-book:hover { background: #2a2a2a; }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: #fff;
+      border-top: 1px dashed #E2E2E2;
+      padding: 48px 40px;
+    }
+    @media (max-width: 767px) { .footer { padding: 40px 24px; } }
+    .footer-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    @media (min-width: 768px) { .footer-inner { grid-template-columns: 200px 1fr; } }
+    .footer-brand { display: flex; flex-direction: column; gap: 12px; }
+    .footer-logo-row { display: flex; align-items: center; gap: 6px; }
+    .footer-logo-img { height: 20px; filter: invert(1); }
+    .footer-logo-text { font-size: 16px; font-weight: 600; color: #191919; font-family: 'General Sans', sans-serif; }
+    .footer-tagline { font-size: 13px; color: rgba(0,0,0,0.5); line-height: 1.5; font-family: 'General Sans', sans-serif; max-width: 180px; }
+    .footer-copyright { font-size: 12px; color: rgba(0,0,0,0.35); margin-top: 8px; font-family: 'General Sans', sans-serif; }
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+    @media (min-width: 640px) { .footer-links { grid-template-columns: repeat(5, 1fr); } }
+    .footer-col { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(0,0,0,0.4);
+      font-family: ui-monospace, monospace;
+      margin-bottom: 2px;
+    }
+    .footer-link {
+      font-size: 13px;
+      color: rgba(0,0,0,0.6);
+      transition: color 0.2s;
+      font-family: 'General Sans', sans-serif;
+    }
+    .footer-link:hover { color: #191919; }
+
+    /* Responsive tweaks */
+    @media (max-width: 479px) {
+      .announcement-inner { padding: 4px 16px; }
+      .footer-links { grid-template-columns: repeat(2, 1fr); }
+      .caps-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<a class="announcement-bar" href="#">
+  <div class="announcement-inner">
+    <span class="ann-tag">[ NEW ]</span>
+    <span class="ann-text">Unsiloed Achieves #1 Rank on olmOCR-Bench</span>
+    <span class="ann-arrow">→</span>
+  </div>
+</a>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="nav-logo" href="#">
+      <img src="https://www.unsiloed.ai/unsiloedai.png" alt="Unsiloed AI">
+      <span class="nav-logo-text">Unsiloed</span>
+    </a>
+    <nav class="nav-center">
+      <a class="nav-link" href="#">Playground</a>
+      <button class="nav-link">Docs</button>
+      <a class="nav-link" href="#">Pricing</a>
+      <a class="nav-link" href="#">Resources</a>
+      <a class="nav-link" href="#">Careers</a>
+    </nav>
+    <div class="nav-right">
+      <button class="nav-login">Log in</button>
+      <button class="btn-demo">Book a demo</button>
+    </div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-header">
+    <a class="nav-logo" href="#">
+      <img src="https://www.unsiloed.ai/unsiloedai.png" alt="Unsiloed AI" style="height:24px;filter:invert(1);">
+      <span class="nav-logo-text">Unsiloed</span>
+    </a>
+    <button class="mobile-close" id="mobileClose">✕</button>
+  </div>
+  <div class="mobile-nav-links">
+    <a href="#">Playground</a>
+    <button>Docs</button>
+    <a href="#">Pricing</a>
+    <a href="#">Resources</a>
+    <a href="#">Careers</a>
+  </div>
+  <div class="mobile-actions">
+    <button class="nav-login" style="font-size:15px;text-align:left;">Log in</button>
+    <button class="btn-demo" style="width:100%;justify-content:center;">Book a demo</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-container">
+    <div class="hero-border-left"></div>
+    <div class="hero-border-right"></div>
+    <div class="hero-grid">
+      <div class="hero-spacer"></div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span>[ BACKED BY</span>
+          <span class="yc-icon">Y</span>
+          <span class="yc-text">COMBINATOR</span>
+          <span>]</span>
+        </div>
+        <div class="hero-titles">
+          <h1 class="hero-h1">Document Layer<br class="desktop"> for Enterprise AI</h1>
+          <p class="hero-sub">We turn PDFs, images, and spreadsheets into JSON and Markdown your LLMs and AI agents can reason over. Built on our proprietary dual-stream vision models.</p>
+        </div>
+        <div class="hero-btns">
+          <button class="btn-hero-primary">Book a demo</button>
+          <button class="btn-hero-secondary">Read the docs</button>
+        </div>
+      </div>
+      <div class="hero-spacer"></div>
+      <!-- HERO VISUAL -->
+      <div class="hero-visual">
+        <div class="hero-doc-scene">
+          <div class="doc-stack" style="width:90%;height:90%;margin:auto;top:5%;">
+            <!-- Back pages -->
+            <div class="doc-page" style="top:2%;left:14%;width:76%;height:80%;transform:rotate(-2.5deg);z-index:1;opacity:0;animation-delay:0.4s;"></div>
+            <div class="doc-page" style="top:3%;left:12%;width:80%;height:84%;transform:rotate(-1deg);z-index:2;opacity:0;animation-delay:0.25s;"></div>
+            <!-- Main document -->
+            <div class="doc-page" style="top:5%;left:10%;width:85%;height:88%;z-index:3;opacity:0;animation-delay:0.1s;">
+              <div class="doc-header">
+                <span class="doc-header-text">BLACKSTONE REAL ESTATE ADVISORS</span>
+                <span class="doc-header-text">Q4 2024</span>
+              </div>
+              <div class="doc-body">
+                <div class="doc-title">U.S. Residential Market Report</div>
+                <div class="doc-subtitle">Period: 2020–2024 · Coverage: 8 Major U.S. Metro Markets · Date: December 20, 2024</div>
+                <div class="doc-section-label">Executive Summary</div>
+                <div class="doc-text-lines">
+                  <div class="doc-line full"></div>
+                  <div class="doc-line full"></div>
+                  <div class="doc-line medium"></div>
+                  <div class="doc-line full"></div>
+                  <div class="doc-line short"></div>
+                </div>
+                <div class="doc-section-label" style="margin-top:8px;">Median Home Price by City — 2020 vs 2024</div>
+                <div class="doc-bars">
+                  <div class="doc-bar-group"><div class="doc-bar bar-2020" style="height:32px;"></div><div class="doc-bar bar-2024" style="height:40px;"></div></div>
+                  <div class="doc-bar-group"><div class="doc-bar bar-2020" style="height:28px;"></div><div class="doc-bar bar-2024" style="height:36px;"></div></div>
+                  <div class="doc-bar-group"><div class="doc-bar bar-2020" style="height:18px;"></div><div class="doc-bar bar-2024" style="height:28px;"></div></div>
+                  <div class="doc-bar-group"><div class="doc-bar bar-2020" style="height:14px;"></div><div class="doc-bar bar-2024" style="height:18px;"></div></div>
+                  <div class="doc-bar-group"><div class="doc-bar bar-2020" style="height:16px;"></div><div class="doc-bar bar-2024" style="height:30px;"></div></div>
+                  <div class="doc-bar-group"><div class="doc-bar bar-2020" style="height:20px;"></div><div class="doc-bar bar-2024" style="height:26px;"></div></div>
+                  <div class="doc-bar-group"><div class="doc-bar bar-2020" style="height:22px;"></div><div class="doc-bar bar-2024" style="height:29px;"></div></div>
+                  <div class="doc-bar-group"><div class="doc-bar bar-2020" style="height:17px;"></div><div class="doc-bar bar-2024" style="height:23px;"></div></div>
+                </div>
+                <table class="doc-table" style="margin-top:10px;">
+                  <tr><th>City</th><th>Price 2020</th><th>Price 2024</th><th>Growth</th><th>Market Status</th></tr>
+                  <tr><td>New York, NY</td><td>$720k</td><td>$890k</td><td>+24%</td><td>Seller's Market</td></tr>
+                  <tr><td>Los Angeles, CA</td><td>$680k</td><td>$820k</td><td>+21%</td><td>Seller's Market</td></tr>
+                  <tr><td>Austin, TX</td><td>$295k</td><td>$490k</td><td>+66%</td><td>Hot Market</td></tr>
+                  <tr><td>Seattle, WA</td><td>$580k</td><td>$650k</td><td>+12%</td><td>Balanced</td></tr>
+                </table>
+              </div>
+              <!-- Scan overlay -->
+              <div class="scan-overlay">
+                <div class="scan-line"></div>
+                <!-- Detection boxes -->
+                <div class="detect-box" data-label="HEADER" style="top:0;left:0;width:100%;height:11%;"></div>
+                <div class="detect-box" data-label="TEXT" style="top:14%;left:5%;width:88%;height:24%;"></div>
+                <div class="detect-box" data-label="CHART" style="top:42%;left:5%;width:88%;height:20%;"></div>
+                <div class="detect-box" data-label="TABLE" style="top:66%;left:5%;width:88%;height:28%;"></div>
+                <!-- Key chips -->
+                <div class="key-chip" style="top:2%;left:5%;">HEADER</div>
+                <div class="key-chip" style="top:14%;left:5%;">TEXT</div>
+                <div class="key-chip" style="top:42%;left:5%;">CHART</div>
+                <div class="key-chip" style="top:66%;left:5%;">TABLE</div>
+              </div>
+            </div>
+            <!-- Processing badge -->
+            <div class="processing-badge">
+              <div class="processing-dot"></div>
+              PARSING THE DOCUMENT...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO MARQUEE -->
+<div class="logo-marquee-section">
+  <p class="marquee-label">Built by a team from</p>
+  <div class="marquee-track">
+    <div class="marquee-row">
+      <!-- First set -->
+      <div class="marquee-item">
+        <img src="https://www.unsiloed.ai/MercedesLogo.webp" alt="Mercedes-Benz">
+      </div>
+      <div class="marquee-item">
+        <img src="https://www.unsiloed.ai/Honeywell-Logo.png" alt="Honeywell">
+      </div>
+      <div class="marquee-item">
+        <img src="https://www.unsiloed.ai/IIT_Kharagpur_Logo.svg.webp" alt="IIT Kharagpur">
+      </div>
+      <div class="marquee-item">
+        <img src="https://www.unsiloed.ai/MitLogo.png" alt="MIT">
+        <span class="marquee-item-text">Massachusetts<br>Institute of<br>Technology</span>
+      </div>
+      <div class="marquee-item">
+        <img src="https://www.unsiloed.ai/ycomb.png" alt="Y Combinator">
+      </div>
+      <!-- Duplicate set for seamless loop -->
+      <div class="marquee-item">
+        <img src="https://www.unsiloed.ai/MercedesLogo.webp" alt="Mercedes-Benz">
+      </div>
+      <div class="marquee-item">
+        <img src="https://www.unsiloed.ai/Honeywell-Logo.png" alt="Honeywell">
+      </div>
+      <div class="marquee-item">
+        <img src="https://www.unsiloed.ai/IIT_Kharagpur_Logo.svg.webp" alt="IIT Kharagpur">
+      </div>
+      <div class="marquee-item">
+        <img src="https://www.unsiloed.ai/MitLogo.png" alt="MIT">
+        <span class="marquee-item-text">Massachusetts<br>Institute of<br>Technology</span>
+      </div>
+      <div class="marquee-item">
+        <img src="https://www.unsiloed.ai/ycomb.png" alt="Y Combinator">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM SECTION -->
+<section class="section problem-section">
+  <div class="section-inner">
+    <p class="section-tag">[ PROBLEM STATEMENT ]</p>
+    <h2 class="section-h2">Enterprises run on documents,<br>not databases.</h2>
+    <div class="problem-grid">
+      <div class="problem-left">
+        <p class="problem-desc">LLMs exploded the use cases for unstructured data. Agents underwrite claims, copilots draft credit memos, RAG retrieves across thousand-page filings. Generic OCR and DIY pipelines are too static. You need a more dynamic interface, so we rebuilt the stack with vision models that read documents the way humans do.</p>
+        <a class="problem-link" href="#">Learn more →</a>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-num-line">
+            <span class="stat-index">[1]</span>
+            <span class="stat-number">80%</span>
+          </div>
+          <p class="stat-desc">of enterprise data is unstructured. Most of it sits in PDFs, scans, and spreadsheets your LLMs can't read.</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num-line">
+            <span class="stat-index">[2]</span>
+            <span class="stat-number">6+ months</span>
+          </div>
+          <p class="stat-desc">AI teams spend stitching parsers, OCR, and post-processing. Pipelines break the moment a layout changes.</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num-line">
+            <span class="stat-index">[3]</span>
+            <span class="stat-number">&lt;10%</span>
+          </div>
+          <p class="stat-desc">of in-house document pipelines reach production. The rest stall in the pilot.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE CAPABILITIES -->
+<section class="section capabilities-section">
+  <div class="section-inner">
+    <p class="section-tag">[ CORE CAPABILITIES ]</p>
+    <h2 class="section-h2">Three capabilities.<br>One document layer.</h2>
+    <p class="capabilities-subtitle">Parse, extract, and split. Use them standalone or chain them end-to-end. The same API runs a quick prototype and a production pipeline at scale.</p>
+    <div class="caps-grid">
+      <!-- Parse -->
+      <div class="cap-card">
+        <div class="cap-visual">
+          <div class="parse-visual-inner">
+            <div class="parse-filename">financial_report_q4.pdf</div>
+            <div style="font-size:7px;font-family:ui-monospace,monospace;color:rgba(0,0,0,0.5);margin-bottom:4px;">REVENUE TREND</div>
+            <div style="display:flex;align-items:flex-end;gap:4px;height:48px;margin-bottom:8px;">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+                <span style="font-size:5px;font-family:ui-monospace,monospace;color:rgba(0,0,0,0.4);">$1.2M</span>
+                <div style="width:12px;height:28px;background:rgba(0,0,0,0.15);border-radius:1px 1px 0 0;"></div>
+                <span style="font-size:5px;font-family:ui-monospace,monospace;color:rgba(0,0,0,0.4);">Q1</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+                <span style="font-size:5px;font-family:ui-monospace,monospace;color:rgba(0,0,0,0.4);">$1.35M</span>
+                <div style="width:12px;height:33px;background:rgba(0,0,0,0.15);border-radius:1px 1px 0 0;"></div>
+                <span style="font-size:5px;font-family:ui-monospace,monospace;color:rgba(0,0,0,0.4);">Q2</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+                <span style="font-size:5px;font-family:ui-monospace,monospace;color:rgba(0,0,0,0.4);">$1.4M</span>
+                <div style="width:12px;height:36px;background:rgba(0,0,0,0.15);border-radius:1px 1px 0 0;"></div>
+                <span style="font-size:5px;font-family:ui-monospace,monospace;color:rgba(0,0,0,0.4);">Q3</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+                <span style="font-size:5px;font-family:ui-monospace,monospace;color:rgba(0,0,0,0.4);">$1.67M</span>
+                <div style="width:12px;height:46px;background:#191919;border-radius:1px 1px 0 0;"></div>
+                <span style="font-size:5px;font-family:ui-monospace,monospace;color:rgba(0,0,0,0.4);">Q4</span>
+              </div>
+            </div>
+            <div style="font-size:6px;font-family:ui-monospace,monospace;color:rgba(0,0,0,0.35);margin-bottom:4px;">The quarterly report highlights consistent growth...</div>
+            <div class="parse-scan-bar"></div>
+            <div class="parse-scanning">SCANNING &amp; PARSING...</div>
+            <div class="parse-detected">Detected: 4 tables · 2 figures · 847 text tokens</div>
+          </div>
+        </div>
+        <h3 class="cap-card-title">Parse</h3>
+        <p class="cap-card-desc">Convert PDFs, scans, and images into LLM-ready Markdown. Vision models read text, tables, figures, and hierarchy in a single pass, preserving structure that OCR loses.</p>
+      </div>
+      <!-- Extract -->
+      <div class="cap-card">
+        <div class="cap-visual">
+          <div class="extract-visual-inner" style="position:relative;">
+            <div class="extract-panel">
+              <div class="extract-panel-label">[ RAW INPUT ]</div>
+              <div class="extract-raw-line"><span class="extract-key">Vendor:</span><span class="extract-val">Apex Industries</span></div>
+              <div class="extract-raw-line"><span class="extract-key">Date:</span><span class="extract-val">02.14</span></div>
+              <div class="extract-raw-line"><span class="extract-key">Amount:</span><span class="extract-val">$4,200</span></div>
+              <div class="extract-raw-line"><span class="extract-key">Invoice #:</span><span class="extract-val">INV-0042</span></div>
+              <div class="extract-raw-line"><span class="extract-key" style="margin-top:4px;">NET 30</span></div>
+            </div>
+            <div class="extract-panel">
+              <div class="extract-panel-label">[ EXTRACTED OUTPUT ]</div>
+              <div class="extract-json-line"><span class="extract-json-key">"vendor":</span> <span class="extract-json-str">"Apex Industries"</span>,</div>
+              <div class="extract-json-line"><span class="extract-json-key">"date":</span> <span class="extract-json-str">"2024-02-14"</span>,</div>
+              <div class="extract-json-line"><span class="extract-json-key">"amount":</span> <span class="extract-json-num">4200</span>,</div>
+              <div class="extract-json-line"><span class="extract-json-key">"currency":</span> <span class="extract-json-str">"USD"</span>,</div>
+              <div class="extract-json-line"><span class="extract-json-key">"invoice_id":</span> <span class="extract-json-str">"INV-0042"</span>,</div>
+              <div class="extract-json-line"><span class="extract-json-key">"payment_terms":</span> <span class="extract-json-str">"NET_30"</span>,</div>
+              <div class="extract-json-line"><span class="extract-json-key">"confidence":</span> <span class="extract-json-num">0.98</span></div>
+            </div>
+          </div>
+        </div>
+        <h3 class="cap-card-title">Extract</h3>
+        <p class="cap-card-desc">Pull the fields you need into JSON. One schema, every layout, with domain-awareness that knows a freight charge isn't a line item.</p>
+      </div>
+      <!-- Split -->
+      <div class="cap-card">
+        <div class="cap-visual">
+          <div class="split-visual-inner">
+            <div class="split-source-file">
+              <span>mixed_documents.pdf</span>
+              <div class="split-pages">
+                <span class="split-page-chip chip-invoice">p.01 INVOICE</span>
+                <span class="split-page-chip chip-contract">p.02 CONTRACT</span>
+                <span class="split-page-chip chip-invoice">p.03 INVOICE</span>
+                <span class="split-page-chip chip-receipt">p.04 RECEIPT</span>
+                <span class="split-page-chip chip-contract">p.05 CONTRACT</span>
+                <span class="split-page-chip chip-receipt">p.06 RECEIPT</span>
+              </div>
+            </div>
+            <div style="font-size:12px;color:rgba(0,0,0,0.25);text-align:center;padding:4px 0;">↓</div>
+            <div class="split-output-groups">
+              <div class="split-group">
+                <div class="split-group-label">[ INVOICES ] 2 files</div>
+                <div class="split-group-files">
+                  <div class="split-file">invoice_q3_001.pdf</div>
+                  <div class="split-file">invoice_q3_002.pdf</div>
+                </div>
+              </div>
+              <div class="split-group">
+                <div class="split-group-label">[ CONTRACTS ] 2 files</div>
+                <div class="split-group-files">
+                  <div class="split-file">contract_q3_001.pdf</div>
+                  <div class="split-file">contract_q3_002.pdf</div>
+                </div>
+              </div>
+              <div class="split-group">
+                <div class="split-group-label">[ RECEIPTS ] 2 files</div>
+                <div class="split-group-files">
+                  <div class="split-file">receipt_q3_001.pdf</div>
+                  <div class="split-file">receipt_q3_002.pdf</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h3 class="cap-card-title">Split</h3>
+        <p class="cap-card-desc">Break multi-document files into individual docs and long ones into retrievable chunks. Parent-child indexing keeps clauses with their preambles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENCHMARK -->
+<section class="section benchmark-section">
+  <div class="section-inner">
+    <p class="section-tag">[ BENCHMARK ]</p>
+    <h2 class="section-h2">State-of-the-art<br>document processing.</h2>
+    <p class="benchmark-subtitle">#1 in terms of accuracy against the leading frontier labs, IDP vendors, and open-source vision models.</p>
+    <div class="benchmark-chart-wrap">
+      <div class="benchmark-chart-header">olmOCR-Bench Overall Performance</div>
+      <div class="benchmark-bars-container" id="benchmarkBars">
+        <!-- bars injected by JS -->
+      </div>
+    </div>
+    <a class="benchmark-link" href="#">Read the full benchmark →</a>
+    <p class="benchmark-disclaimer">Logos and trademarks are the property of their respective owners. Use does not imply endorsement.</p>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="section arch-section">
+  <div class="section-inner">
+    <p class="section-tag">[ ARCHITECTURE DEEPDIVE ]</p>
+    <h2 class="section-h2">How the document layer<br>is built.</h2>
+    <div class="arch-grid">
+      <div class="arch-card">
+        <div class="arch-num">[01]</div>
+        <h3 class="arch-card-title">Attention-guided Heatmaps</h3>
+        <p class="arch-card-desc">Reads pages like a human, breaking them into typed regions: tables, figures, signatures, handwriting. Attention-guided heatmaps focus compute on pivot zones: numerical columns, merged cells, section headers. Multi-page tables stay whole, split rows rejoin, and clauses keep their hierarchy.</p>
+      </div>
+      <div class="arch-card">
+        <div class="arch-num">[02]</div>
+        <h3 class="arch-card-title">Dual-stream vision model</h3>
+        <p class="arch-card-desc">Two streams process the document in parallel. A data stream captures tokens, numbers, and entities; a layout stream captures image tokens, bounding boxes, alignment, and indentation hierarchy. A cross-attention layer fuses both, so the model reasons over content and structure together.</p>
+      </div>
+      <div class="arch-card">
+        <div class="arch-num">[03]</div>
+        <h3 class="arch-card-title">Domain-specific decoder</h3>
+        <p class="arch-card-desc">The decoder learns each domain's native ontology across legal contracts, financial reports, healthcare records, regulatory filings. Trained on millions of enterprise documents, not synthetic data. Outputs are schema-conditioned with cross-field constraints, so totals match line items and references resolve.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section">
+  <div class="section-inner">
+    <p class="section-tag">[ HOW IT WORKS ]</p>
+    <h2 class="section-h2">From raw document to<br>LLM-ready data.</h2>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-step-num">01</div>
+        <div class="how-step-title">Connect any source.</div>
+        <p class="how-step-desc">S3, SharePoint, Drive, Snowflake, your DMS. We sit on top of where your data already lives.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">02</div>
+        <div class="how-step-title">Run parse, extract, or split.</div>
+        <p class="how-step-desc">Configure schemas, prompts, and confidence thresholds. Or chain all three.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">03</div>
+        <div class="how-step-title">Ship to production.</div>
+        <p class="how-step-desc">JSON, Markdown, or structured fields into your LLM, AI Agents, vector DB, or warehouse.</p>
+      </div>
+    </div>
+    <div class="integrations-strip">
+      <span class="integrations-label">Integrations</span>
+      <span class="integration-chip">S3</span>
+      <span class="integration-chip">SharePoint</span>
+      <span class="integration-chip">Google Drive</span>
+      <span class="integration-chip">Snowflake</span>
+      <span class="integration-chip">DMS</span>
+    </div>
+    <!-- VLM Diagram -->
+    <div class="vlm-diagram">
+      <div class="vlm-row" style="margin-bottom:0;">
+        <div class="vlm-slab">
+          <div class="vlm-slab-label">MODULE</div>
+          <div class="vlm-slab-title">Extractor</div>
+        </div>
+        <div class="vlm-slab">
+          <div class="vlm-slab-label">MODULE</div>
+          <div class="vlm-slab-title">Splitter</div>
+        </div>
+        <div class="vlm-slab pink-accent">
+          <div class="vlm-slab-label">MODULE</div>
+          <div class="vlm-slab-title">Parser</div>
+        </div>
+      </div>
+      <div class="vlm-connector-line"></div>
+      <div style="background:#fff;border:1px solid #E2E2E2;border-radius:2px;padding:8px 16px;font-size:12px;font-family:ui-monospace,monospace;text-align:center;color:#191919;">
+        Unsiloed AI.
+      </div>
+      <div class="vlm-connector-line"></div>
+      <div class="vlm-output-box">
+        <div class="vlm-output-label">[ STRUCTURED OUTPUT ]</div>
+        <div class="vlm-code">  ▓▒░
+  ▓█░░▟░▓▓ ▒░█░▙█ ▟▞▓▚▙▙░░
+  ░▒▚▙▞▚▚▓▟ ▞▟▓ ▒█▙▚▒▚
+  ▓▞▓▚▟▞░ ░▙▚▒█▞█▟█▚▚▒▟</div>
+        <div class="output-tabs">
+          <div class="output-tab active">JSON</div>
+          <div class="output-tab">Markdown</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section">
+  <div class="section-inner">
+    <p class="section-tag">[ FAQS ]</p>
+    <h2 class="section-h2">Frequently<br>Asked</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>What types of documents does Unsiloed support?</span>
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-answer">Unsiloed processes a wide range of formats including PDFs, images, spreadsheets, and scanned documents. It can handle mixed layouts such as tables, charts, forms, and handwritten content within a single file.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>How is this different from traditional OCR?</span>
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-answer">Traditional OCR returns a flat stream of text. Unsiloed uses vision models that understand structure — tables stay as tables, sections stay grouped, and the output preserves the parent-child relationships your downstream LLMs need.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>What kind of output does Unsiloed generate?</span>
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-answer">Clean, LLM-ready Markdown and structured JSON, with confidence scores per field. Fully schema-validated outputs are available for extraction tasks where you need a guaranteed shape.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Can Unsiloed run in our private VPC or on-prem?</span>
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-answer">Yes. We support both managed and air-gapped deployments. The same API and outputs work in either mode, so the integration code stays identical.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>What does pricing look like?</span>
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-answer">Pricing is based on the number of pages processed, so charges scale with the volume of documents you run through Unsiloed. Additional pages beyond your plan are billed at your plan's rate, and we offer flexible tiers with custom pricing and SLAs for high-volume pipelines.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / DEMO FORM -->
+<section class="section cta-section">
+  <div class="section-inner">
+    <div class="cta-grid">
+      <div class="cta-left">
+        <h2 class="cta-h2">See Unsiloed AI work on your own documents.</h2>
+        <p style="font-size:15px;color:rgba(0,0,0,0.55);line-height:1.6;margin-bottom:32px;font-family:'General Sans',sans-serif;">Tell us a little about your workflow and share a sample document. We'll use it to show you a structured output during the call.</p>
+        <div class="testimonial-box">
+          <p class="testimonial-quote">"The accuracy, especially on tables, is meaningfully better than anything we tested. We evaluated over 15 solutions and Unsiloed was the only one that worked reliably."</p>
+          <p class="testimonial-author">Head of AI</p>
+          <p class="testimonial-company">Fortune 150 Bank, NY</p>
+          <div class="testimonial-nav">
+            <button class="testimonial-nav-btn">←</button>
+            <button class="testimonial-nav-btn">→</button>
+            <span class="testimonial-counter">Next →</span>
+          </div>
+        </div>
+      </div>
+      <div class="demo-form">
+        <div class="form-step">
+          <span class="form-step-num">1</span>
+          <div class="form-step-body">
+            <div class="form-step-label">Full name</div>
+            <input class="form-input" type="text" placeholder="Your full name">
+          </div>
+        </div>
+        <div class="form-step">
+          <span class="form-step-num">2</span>
+          <div class="form-step-body">
+            <div class="form-step-label">Email address</div>
+            <input class="form-input" type="email" placeholder="you@company.com">
+          </div>
+        </div>
+        <div class="form-step">
+          <span class="form-step-num">3</span>
+          <div class="form-step-body">
+            <div class="form-step-label">Company name</div>
+            <input class="form-input" type="text" placeholder="Company">
+          </div>
+        </div>
+        <div class="form-step">
+          <span class="form-step-num">4</span>
+          <div class="form-step-body">
+            <div class="form-step-label">Describe how we can help</div>
+            <input class="form-input" type="text" placeholder="Tell us about your use case">
+          </div>
+        </div>
+        <div class="form-step">
+          <span class="form-step-num">5</span>
+          <div class="form-step-body">
+            <div class="form-step-label">What's your monthly page volume?</div>
+            <select class="form-select">
+              <option value="">Select an option</option>
+              <option>0 – 5k</option>
+              <option>5k – 25k</option>
+              <option>25k – 100k</option>
+              <option>100k – 500k</option>
+              <option>500k+</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-step">
+          <span class="form-step-num">6</span>
+          <div class="form-step-body">
+            <div class="form-step-label">How did you hear about us?</div>
+            <select class="form-select">
+              <option value="">Select an option</option>
+              <option>Google Search</option>
+              <option>ChatGPT / LLM answer</option>
+              <option>LinkedIn / X</option>
+              <option>Word of mouth</option>
+              <option>Conference or event</option>
+              <option>Documentation</option>
+              <option>Press or media</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-step">
+          <span class="form-step-num">7</span>
+          <div class="form-step-body">
+            <div class="form-step-label">Give us your toughest document set <span style="color:rgba(0,0,0,0.35);font-weight:400;">(optional)</span></div>
+            <p style="font-size:12px;color:rgba(0,0,0,0.45);margin-bottom:8px;font-family:'General Sans',sans-serif;">Upload sample files you'd like us to run through Unsiloed. We'll use them to show you a sample structured output once we meet.</p>
+            <label class="file-upload">
+              <input type="file" style="display:none;" multiple accept=".pdf,.png,.jpg,.jpeg,.xlsx,.docx,.zip">
+              <p class="file-upload-text">Click to upload or drag and drop (up to 35 MB total, 5 files)</p>
+              <p class="file-upload-sub">PDFs, images, Excel, Word, or ZIP files welcome. Remove sensitive data if needed.</p>
+            </label>
+          </div>
+        </div>
+        <button class="btn-book">Book a demo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-row">
+        <img src="https://www.unsiloed.ai/unsiloedai.png" alt="Unsiloed AI" class="footer-logo-img">
+        <span class="footer-logo-text">Unsiloed</span>
+      </div>
+      <p class="footer-tagline">Transform multimodal unstructured data into structured, LLM-ready assets with high accuracy.</p>
+      <p class="footer-copyright">© 2026 Unsiloed Inc. All rights reserved.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <div class="footer-col-label">PRODUCT</div>
+        <a class="footer-link" href="#">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-label">COMPANY</div>
+        <a class="footer-link" href="#">Careers</a>
+        <a class="footer-link" href="#">About</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-label">LEGAL</div>
+        <a class="footer-link" href="#">Terms</a>
+        <a class="footer-link" href="#">Privacy</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-label">SOCIALS</div>
+        <a class="footer-link" href="https://www.linkedin.com/company/unsiloed-ai" target="_blank">LinkedIn</a>
+        <a class="footer-link" href="https://github.com/Unsiloed-AI" target="_blank">GitHub</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-label">RESOURCES</div>
+        <a class="footer-link" href="https://docs.unsiloed.ai/" target="_blank">Documentation</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  hamburgerBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Output tabs
+  document.querySelectorAll('.output-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      tab.closest('.output-tabs').querySelectorAll('.output-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Benchmark bars
+  const benchData = [
+    { name: 'Unsiloed Parser', score: 88.0, top: true },
+    { name: 'Nanonets OCR-3', score: 87.4 },
+    { name: 'GPT-5.5', score: 84.6 },
+    { name: 'Datalab Marker', score: 83.2 },
+    { name: 'Nanonets OCR2+', score: 82.0 },
+    { name: 'Claude Opus 4.7', score: 81.9 },
+    { name: 'GPT-5.4', score: 81.0 },
+    { name: 'Qwen3-VL-Plus', score: 77.9 },
+    { name: 'Gemini 3 Pro', score: 77.7 },
+    { name: 'Claude Sonnet 4.6', score: 73.9 },
+    { name: 'LlamaParse Agentic', score: 73.5 },
+    { name: 'Mistral Small 4', score: 69.6 },
+    { name: 'Landing AI', score: 69.5 },
+    { name: 'GLM-OCR', score: 68.4 },
+    { name: 'Reducto Agentic', score: 66.0 },
+    { name: 'Extend Agentic', score: 64.0 },
+    { name: 'Azure Doc Intelligence', score: 48.7 },
+    { name: 'AWS Textract', score: 40.2 },
+    { name: 'Unstructured', score: 39.9 },
+  ];
+  const maxScore = 100;
+  const container = document.getElementById('benchmarkBars');
+  benchData.forEach(d => {
+    const row = document.createElement('div');
+    row.className = 'bench-row';
+    const pct = (d.score / maxScore * 100).toFixed(1);
+    row.innerHTML = `
+      <div class="bench-label" style="${d.top ? 'font-weight:600;color:#191919;' : ''}">${d.name}</div>
+      <div class="bench-bar-track">
+        <div class="bench-bar-fill${d.top ? ' top' : ''}" style="width:0%;" data-pct="${pct}%"></div>
+      </div>
+      <div class="bench-score">${d.score}</div>
+    `;
+    container.appendChild(row);
+  });
+
+  // Animate bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.bench-bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.pct;
+        });
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.2 });
+  const benchSection = document.querySelector('.benchmark-section');
+  if (benchSection) observer.observe(benchSection);
+
+  // File drag-and-drop highlight
+  const fileUpload = document.querySelector('.file-upload');
+  if (fileUpload) {
+    ['dragover', 'dragenter'].forEach(ev => {
+      fileUpload.addEventListener(ev, e => {
+        e.preventDefault();
+        fileUpload.style.borderColor = '#191919';
+        fileUpload.style.background = '#F5F5F5';
+      });
+    });
+    ['dragleave', 'drop'].forEach(ev => {
+      fileUpload.addEventListener(ev, e => {
+        e.preventDefault();
+        fileUpload.style.borderColor = '';
+        fileUpload.style.background = '';
+      });
+    });
+  }
+</script>
+</body>
+</html>
